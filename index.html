@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ex12/index.html</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {box-sizing: border-box;}
+
+body {margin: 0;padding: 30px 15px;font-family: "Microsoft JhengHei", sans-serif;background-color: #fff8f2;color: #59443e;}
+
+header {text-align: center;padding: 25px;background-color: #f8d9d0;border-radius: 18px;max-width: 900px;margin: 0 auto 25px;}
+
+header h1 {color: #9b6258;font-size: 32px;margin: 5px;}
+
+header p {font-size: 16px;}
+
+.decoration {text-align: center;font-size: 30px;margin: 15px;}
+
+h2 {text-align: center;color: #a66d61;}
+
+table {width: 90%;max-width: 850px;margin: 20px auto;border-collapse: collapse;background-color: white;text-align: center;box-shadow: 0 4px 12px #e8d4cc;}
+
+th {background-color: #d9a99b;color: white;padding: 15px;font-size: 17px;}
+
+td {border: 1px solid #ead8d0;padding: 15px;}
+
+table, th {border: 1px solid #c99b8d;}
+
+.product-img {width: 120px;height: 100px;object-fit: cover;border-radius: 12px;}
+
+input[type="number"] {width: 75px;padding: 8px;font-size: 16px;border: 1px solid #d9a99b;border-radius: 8px;text-align: center;}
+
+.total-row {background-color: #fff0e9;font-weight: bold;}
+
+.total-price {color: #c56f61;font-size: 22px;}
+
+.submit-area {text-align: center;margin: 35px;}
+
+button {background-color: #bd786c;color: white;border: none;padding: 16px 55px;font-size: 23px;font-weight: bold;border-radius: 15px;cursor: pointer;box-shadow: 0 4px 8px #ddc0b6;}
+
+button:hover {background-color: #96594f;transform: scale(1.05);}
+
+footer {background-color: #d9a99b;color: white;text-align: center;padding: 20px;margin-top: 40px;font-size: 16px;}
+
+@media (max-width: 600px) {table {width: 100%;font-size: 13px;} td, th {padding: 7px 4px;}
+
+    .product-img {width: 65px;height: 65px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-bag-shopping"></i> 選物店</h1>
+</header>
+
+<div class="decoration">
+<i class="fa-solid fa-star"></i>
+</div>
+
+<h2> <i class="fa-solid fa-cart-shopping"></i>商品訂購清單</h2>
+
+<form onsubmit="saveOrder(event)">
+
+<table>
+    <tr>
+        <th>商品名稱</th>
+        <th>商品圖片</th>
+        <th>單價</th>
+        <th>數量</th>
+        <th>小計</th>
+    </tr>
+
+    <tr>
+        <td>馬克杯</td>
+        <td>
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=300&h=250&fit=crop"
+            alt="馬克杯">
+        </td>
+        <td>$280</td>
+        <td>
+            <input type="number" min="0" max="999"
+            value="0" data-price="280" class="quantity">
+        </td>
+        <td class="subtotal">$0</td>
+    </tr>
+
+    <tr>
+        <td>手提包</td>
+        <td>
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=300&h=250&fit=crop"
+            alt="手提包">
+        </td>
+        <td>$350</td>
+        <td>
+            <input type="number" min="0" max="999"
+            value="0" data-price="350" class="quantity">
+        </td>
+        <td class="subtotal">$0</td>
+    </tr>
+
+    <tr>
+        <td>療癒小夜燈</td>
+        <td>
+            <img class="product-img"
+            src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300&h=250&fit=crop"
+            alt="小夜燈">
+        </td>
+        <td>$490</td>
+        <td>
+            <input type="number" min="0" max="999"
+            value="0" data-price="490" class="quantity">
+        </td>
+        <td class="subtotal">$0</td>
+    </tr>
+
+    <tr class="total-row">
+        <td colspan="4">合計</td>
+        <td class="total-price" id="total">$0</td>
+    </tr>
+</table>
+
+<div class="decoration">
+  
+</div>
+
+<div class="submit-area">
+    <button type="submit">存檔送出</button>
+</div>
+
+</form>
+
+<footer>
+    4B455026 李佩穎
+</footer>
+
+<script>
+const quantities = document.querySelectorAll(".quantity");
+
+function updateTotal() {
+    let total = 0;
+
+    quantities.forEach((input) => {
+        let quantity = Math.max(0, Math.min(999,
+            Number(input.value) || 0));
+
+        input.value = quantity;
+
+        let price = Number(input.dataset.price);
+        let subtotal = quantity * price;
+
+        input.closest("tr").querySelector(".subtotal")
+            .textContent = "$" + subtotal.toLocaleString();
+
+        total += subtotal;
+    });
+
+    document.getElementById("total").textContent =
+        "$" + total.toLocaleString();
+}
+
+quantities.forEach(input => {
+    input.addEventListener("input", updateTotal);
+    input.addEventListener("change", updateTotal);
+});
+
+function saveOrder(event) {
+    event.preventDefault();
+
+    updateTotal();
+
+    let total = document.getElementById("total").textContent;
+
+    alert("訂購資料已送出！\n訂單總金額：" + total);
+}
+
+</script>
+
+</body>
+</html>
